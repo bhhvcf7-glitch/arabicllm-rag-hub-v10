@@ -111,6 +111,10 @@ flowchart LR
 ```bash
 python -m unittest discover -s tests -v
 python -m examples.evaluate --output docs/evaluation-local.json
+# Optional browser E2E (also configured in GitHub Actions):
+pip install playwright
+python -m playwright install chromium
+python tests/e2e_browser.py
 # With installed neural model and FAISS:
 python -m examples.evaluate --mode semantic
 ```

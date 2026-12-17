@@ -1,0 +1,151 @@
+{
+  "mode": "offline",
+  "corpus": "3 synthetic TXT files; page-like sections; not real policies",
+  "answerable": 9,
+  "unanswerable": 8,
+  "hit_at_1": 1.0,
+  "hit_at_5": 1.0,
+  "mrr_at_5": 1.0,
+  "expected_phrase_rate": 1.0,
+  "unanswerable_refusal_rate": 1.0,
+  "p50_ms": 0.34,
+  "p95_ms": 0.71,
+  "details": [
+    {
+      "question": "كم مدة الإجازة السنوية؟",
+      "expected_answerable": true,
+      "status": "answered",
+      "rank": 1,
+      "expected_phrase_found": true,
+      "latency_ms": 1.48
+    },
+    {
+      "question": "متى يقدم الموظف طلب الإجازة؟",
+      "expected_answerable": true,
+      "status": "answered",
+      "rank": 1,
+      "expected_phrase_found": true,
+      "latency_ms": 0.48
+    },
+    {
+      "question": "ما الإجراء عند تعارض المصالح؟",
+      "expected_answerable": true,
+      "status": "answered",
+      "rank": 1,
+      "expected_phrase_found": true,
+      "latency_ms": 0.34
+    },
+    {
+      "question": "ما متطلبات المصادقة متعددة العوامل؟",
+      "expected_answerable": true,
+      "status": "answered",
+      "rank": 1,
+      "expected_phrase_found": true,
+      "latency_ms": 0.71
+    },
+    {
+      "question": "كم تحفظ سجلات الدخول؟",
+      "expected_answerable": true,
+      "status": "answered",
+      "rank": 1,
+      "expected_phrase_found": true,
+      "latency_ms": 0.38
+    },
+    {
+      "question": "متى تبلغ حوادث أمن المعلومات؟",
+      "expected_answerable": true,
+      "status": "answered",
+      "rank": 1,
+      "expected_phrase_found": true,
+      "latency_ms": 0.46
+    },
+    {
+      "question": "ما شروط طلبات الشراء التي تتجاوز 50 ألف ريال؟",
+      "expected_answerable": true,
+      "status": "answered",
+      "rank": 1,
+      "expected_phrase_found": true,
+      "latency_ms": 0.64
+    },
+    {
+      "question": "من يوافق على طلبات الشراء الكبيرة؟",
+      "expected_answerable": true,
+      "status": "answered",
+      "rank": 1,
+      "expected_phrase_found": true,
+      "latency_ms": 0.45
+    },
+    {
+      "question": "كيف يتم توثيق استلام المنتجات؟",
+      "expected_answerable": true,
+      "status": "answered",
+      "rank": 1,
+      "expected_phrase_found": true,
+      "latency_ms": 0.36
+    },
+    {
+      "question": "ما عدد أقمار كوكب زحل؟",
+      "expected_answerable": false,
+      "status": "insufficient_evidence",
+      "rank": null,
+      "expected_phrase_found": null,
+      "latency_ms": 0.27
+    },
+    {
+      "question": "ما وصفة تحضير الكنافة؟",
+      "expected_answerable": false,
+      "status": "insufficient_evidence",
+      "rank": null,
+      "expected_phrase_found": null,
+      "latency_ms": 0.22
+    },
+    {
+      "question": "كيف يتكون المطر؟",
+      "expected_answerable": false,
+      "status": "insufficient_evidence",
+      "rank": null,
+      "expected_phrase_found": null,
+      "latency_ms": 0.17
+    },
+    {
+      "question": "ما عاصمة اليابان؟",
+      "expected_answerable": false,
+      "status": "insufficient_evidence",
+      "rank": null,
+      "expected_phrase_found": null,
+      "latency_ms": 0.17
+    },
+    {
+      "question": "ما سرعة الضوء؟",
+      "expected_answerable": false,
+      "status": "insufficient_evidence",
+      "rank": null,
+      "expected_phrase_found": null,
+      "latency_ms": 0.16
+    },
+    {
+      "question": "ما الراتب الشهري للموظف؟",
+      "expected_answerable": false,
+      "status": "insufficient_evidence",
+      "rank": null,
+      "expected_phrase_found": null,
+      "latency_ms": 0.34
+    },
+    {
+      "question": "كم مدة الإجازة المرضية؟",
+      "expected_answerable": false,
+      "status": "insufficient_evidence",
+      "rank": null,
+      "expected_phrase_found": null,
+      "latency_ms": 0.22
+    },
+    {
+      "question": "ما مدة حفظ سجلات الرواتب؟",
+      "expected_answerable": false,
+      "status": "insufficient_evidence",
+      "rank": null,
+      "expected_phrase_found": null,
+      "latency_ms": 0.23
+    }
+  ]
+}

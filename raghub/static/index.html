@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArabicLLM · مركز المعرفة</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div><b>مركز المعرفة</b><small>ArabicLLM / V10</small></div></div>
+  <div class="nav-label">مساحة العمل</div>
+  <nav aria-label="التنقل">
+    <button class="nav active" data-view="search"><span class="nav-icon">⌕</span> البحث الذكي</button>
+    <button class="nav" data-view="docs"><span class="nav-icon">▤</span> مكتبة الوثائق</button>
+    <button class="nav" data-view="analytics"><span class="nav-icon">▥</span> التحليلات</button>
+  </nav>
+  <div class="side-bottom">
+    <div class="engine"><span class="status-dot"></span><div><b id="engine-label">جاري الاتصال</b><small id="engine-detail">محرك الاسترجاع</small></div></div>
+    <a href="/docs" target="_blank" rel="noopener" class="api-link">توثيق API <span>↗</span></a>
+  </div>
+</aside>
+<main>
+<header class="topbar"><div><span class="breadcrumb">مساحة العمل</span><span class="slash"> / </span><strong id="crumb">البحث الذكي</strong></div><div class="top-actions"><button id="api-key" hidden class="secondary">مفتاح API</button><span class="local-tag"><i class="status-dot"></i> بيئة محلية</span><button id="top-upload" class="primary">＋ إضافة وثائق</button></div></header>
+<div class="content">
+<section id="view-search" class="view">
+  <div class="hero"><div><p class="eyebrow">DOCUMENT INTELLIGENCE</p><h1>معرفتك. إجابات موثقة.</h1><p>ابحث في وثائقك العربية، واسترجع الإجابات مدعومة بالمقتطفات الأصلية ومواقعها.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orbit-core">⌕</div><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span></div></div>
+  <div class="metrics">
+    <article class="metric"><span class="metric-icon">▤</span><span>الوثائق المفهرسة</span><strong id="m-docs">—</strong><small>في مكتبة المعرفة</small></article>
+    <article class="metric"><span class="metric-icon">▦</span><span>المقاطع النصية</span><strong id="m-chunks">—</strong><small>الوحدات القابلة للاسترجاع</small></article>
+    <article class="metric"><span class="metric-icon">↗</span><span>الاستعلامات</span><strong id="m-queries">—</strong><small>إجمالي عمليات البحث</small></article>
+    <article class="metric"><span class="metric-icon">⌁</span><span>متوسط الاستجابة</span><strong id="m-latency">—</strong><small>مللي ثانية</small></article>
+  </div>
+  <div class="workspace">
+    <article class="panel search-panel">
+      <div class="panel-title"><div><h2>اسأل وثائقك</h2><p>استرجاع هجين مع استشهادات قابلة للتحقق</p></div><span class="pill">RAG</span></div>
+      <form id="ask-form"><label for="question">السؤال</label><textarea id="question" rows="3" required minlength="2" maxlength="1000" placeholder="مثال: ما شروط طلب الإجازة السنوية؟"></textarea>
+       <div class="search-options"><div><label for="scope">نطاق البحث</label><select id="scope"><option value="">جميع الوثائق</option></select></div><div><label for="top-k">عدد المصادر</label><select id="top-k"><option>3</option><option selected>5</option><option>10</option></select></div></div>
+       <label id="generation-wrap" class="check-row" hidden><input type="checkbox" id="generation"> توليد صياغة بالنموذج المحلي (تحقق من كل ادعاء)</label>
+       <div class="form-end"><span class="subtle">ابحث في النصوص المرفوعة فقط.</span><button class="primary" type="submit" id="ask-button">بحث وتحليل <span>←</span></button></div>
+      </form>
+      <div id="suggestions" class="suggestions"><span>جرّب البحث</span><button class="chip" data-question="كم مدة الإجازة السنوية؟">مدة الإجازة السنوية</button><button class="chip" data-question="ما متطلبات المصادقة متعددة العوامل؟">المصادقة متعددة العوامل</button><button class="chip" data-question="ما شروط طلبات الشراء؟">طلبات الشراء</button></div>
+      <div class="answer-area" id="answer-area" aria-live="polite"><div class="empty-mark">✧</div><h3>إجابتك تظهر هنا</h3><p>أضف وثائق أو حمّل أمثلة تجريبية للبدء.</p><button class="secondary" id="demo">تحميل وثائق تجريبية</button></div>
+    </article>
+    <article class="panel evidence-panel"><div class="panel-title"><div><h2>الأدلة والمصادر</h2><p>المقتطفات التي استند إليها البحث</p></div><span class="count" id="source-count">0</span></div><div id="sources" class="source-list"><div class="sources-empty"><span>▤</span><p>المصادر تظهر بعد البحث</p></div></div></article>
+  </div>
+</section>
+<section id="view-docs" class="view" hidden>
+  <div class="page-heading"><div><p class="eyebrow">KNOWLEDGE LIBRARY</p><h1>مكتبة الوثائق</h1><p>إدارة المحتوى المفهرس ومواقع النصوص.</p></div><button id="library-upload" class="primary">＋ إضافة وثائق</button></div>
+  <article class="panel"><div class="panel-title"><div><h2>المستندات</h2><p>PDF، DOCX، TXT، Markdown · حتى 20 MB للملف</p></div><button id="demo-library" class="secondary">تحميل أمثلة</button></div><div class="table-wrap"><table><thead><tr><th>اسم الوثيقة</th><th>المواقع</th><th>المقاطع</th><th>تاريخ الإضافة</th><th>الإجراء</th></tr></thead><tbody id="doc-rows"></tbody></table></div></article>
+</section>
+<section id="view-analytics" class="view" hidden>
+  <div class="page-heading"><div><p class="eyebrow">INTELLIGENCE ANALYTICS</p><h1>تحليلات الاسترجاع</h1><p>مؤشرات فعلية من نشاط مساحة العمل، وليست قياسًا لدقة الإجابات.</p></div><button id="export-stats" class="secondary">↓ تصدير CSV</button></div>
+  <div class="analytics-grid"><article class="panel"><div class="panel-title"><div><h2>نشاط الاستعلامات</h2><p>آخر 14 يوم نشاط</p></div><span class="pill">مباشر</span></div><div id="chart" class="chart"></div><div class="legend"><span><i></i> استعلامات ذات أدلة</span><span><i></i> استعلامات دون أدلة</span></div></article>
+  <article class="panel"><div class="panel-title"><div><h2>تغطية الأدلة</h2><p>نسبة الاستعلامات التي اجتازت بوابة الاسترجاع</p></div></div><div class="donut" id="donut"><div><b id="coverage">—</b><span>تغطية الأدلة</span></div></div><p class="subtle">لا تعني هذه النسبة صحة الإجابة؛ تحتاج الدقة إلى تقييم مرجعي مستقل.</p></article></div>
+  <article class="panel recommendations"><h2>توصيات مساحة العمل</h2><ul id="recommendations"></ul></article>
+</section>
+<footer>ArabicLLM RAG Hub V10 <span>·</span> محتوى الوثائق يبقى في بيئة التشغيل المحلية افتراضيًا</footer>
+</div>
+</main>
+<input id="files" type="file" multiple accept=".pdf,.docx,.txt,.md" hidden>
+<div id="toast" role="status" class="toast" hidden></div>
+<dialog id="source-dialog"><div class="dialog-head"><h2 id="dialog-title">المصدر</h2><button class="secondary" id="close-dialog">إغلاق</button></div><p id="dialog-meta" class="subtle"></p><div id="dialog-text" class="document-text"></div></dialog>
+</body>
+</html>
